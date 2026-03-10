@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spidmax Technologies | Software Development, Consulting & AI</title>
+    <meta name="description" content="Spidmax Technologies - Engineering Tomorrow's Solutions">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0F172A;
+            --secondary: #3B82F6;
+            --accent: #10B981;
+            --bg-dark: #0A0A0F;
+            --text-light: #E4E4E7;
+            --text-muted: #64748B;
+            --white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #3B82F6, #10B981);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-dark); color: var(--text-light); line-height: 1.6; overflow-x: hidden; }
+        
+        .bg-mesh { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg-dark); }
+        .bg-mesh::before { content: ''; position: absolute; width: 800px; height: 800px; background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%); top: -300px; left: -200px; animation: float 25s ease-in-out infinite; }
+        .bg-mesh::after { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%); bottom: -200px; right: -100px; animation: float 20s ease-in-out infinite reverse; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(60px, -30px); } }
+        
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; background: rgba(10, 10, 15, 0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+        .logo-icon { width: 36px; height: 36px; background: var(--gradient-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: all 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--gradient-primary); transition: width 0.3s; }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8rem 2rem 6rem; position: relative; }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 100px; font-size: 0.8rem; color: var(--accent); margin-bottom: 2rem; animation: fadeInUp 0.8s ease forwards; }
+        .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s ease infinite; }
+        h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 700; line-height: 1.1; color: var(--white); margin-bottom: 1.5rem; animation: fadeInUp 0.8s ease 0.1s both; }
+        h1 span { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--text-muted); margin-bottom: 3rem; animation: fadeInUp 0.8s ease 0.2s both; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.3s both; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; border-radius: 12px; font-weight: 600; font-size: 1rem; text-decoration: none; transition: all 0.3s; cursor: pointer; border: none; font-family: inherit; }
+        .btn-primary { background: var(--gradient-primary); color: var(--white); box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4); }
+        .btn-secondary { background: var(--glass); color: var(--white); border: 1px solid var(--glass-border); }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--secondary); }
+        .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: var(--text-muted); font-size: 0.8rem; animation: bounce 2s infinite; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        
+        section { padding: 7rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-label { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem; padding: 0.4rem 0.8rem; background: rgba(16, 185, 129, 0.1); border-radius: 4px; }
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; color: var(--white); margin-bottom: 1rem; }
+        .section-desc { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+        
+        .services { background: linear-gradient(180deg, transparent, rgba(18, 18, 26, 0.5)); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .service-card { background: rgba(18, 18, 26, 0.8); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2.5rem; transition: all 0.4s; position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-primary); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16); border-color: rgba(59, 130, 246, 0.3); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon { width: 60px; height: 60px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 1.75rem; }
+        .service-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 600; color: var(--white); margin-bottom: 0.75rem; }
+        .service-card p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7; }
+        .service-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .service-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.3rem 0.7rem; background: rgba(59, 130, 246, 0.1); color: var(--secondary); border-radius: 6px; }
+        
+        .about { background: rgba(18, 18, 26, 0.95); position: relative; overflow: hidden; }
+        .about::before { content: ''; position: absolute; top: -30%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 60%); }
+        .about h2, .about .section-label { position: relative; z-index: 1; }
+        .about .section-desc { position: relative; z-index: 1; }
+        .about-content { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+        .about-text p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; line-height: 1.8; }
+        .about-text p strong { color: var(--white); }
+        .why-list { list-style: none; }
+        .why-list li { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--glass-border); color: var(--text-light); font-weight: 500; }
+        .why-icon { width: 28px; height: 28px; background: var(--gradient-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+        .stat-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.75rem; text-align: center; transition: all 0.3s; }
+        .stat-card:hover { background: rgba(255, 255, 255, 0.05); }
+        .stat-number { font-family: 'Space Grotesk', sans-serif; font-size: 2.75rem; font-weight: 700; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; }
+        
+        .contact { background: linear-gradient(180deg, rgba(18, 18, 26, 0.5), transparent); }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+        .contact-info h3 { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; }
+        .contact-info p { color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem; }
+        .contact-details { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+        .contact-item { display: flex; align-items: center; gap: 0.75rem; color: var(--text-light); font-weight: 500; }
+        .contact-item svg { width: 20px; height: 20px; color: var(--secondary); flex-shrink: 0; }
+        .contact-form { background: rgba(18, 18, 26, 0.8); border: 1px solid var(--glass-border); border-radius: 24px; padding: 2.5rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: 600; font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 1rem; border: 2px solid var(--glass-border); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-dark); color: var(--text-light); transition: border-color 0.3s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--secondary); }
+        .form-group textarea { min-height: 130px; resize: vertical; }
+        .form-submit { width: 100%; padding: 1.25rem; background: var(--gradient-primary); color: var(--white); border: none; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; }
+        .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4); }
+        
+        footer { background: rgba(18, 18, 26, 0.95); padding: 3rem 2rem; text-align: center; border-top: 1px solid var(--glass-border); }
+        footer p { color: var(--text-muted); font-size: 0.95rem; }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+        
+        @media (max-width: 900px) { .about-content, .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; } }
+        @media (max-width: 768px) { .nav-links { display: none; } h1 { font-size: 2.75rem; } section { padding: 4rem 1.5rem; } .service-card { padding: 2rem; } }
+    </style>
+</head>
+<body>
+    <div class="bg-mesh"></div>
+    <nav>
+        <a href="#" class="logo"><div class="logo-icon">S</div>Spidmax</a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Now Available for Projects</div>
+            <h1>Engineering <span>Tomorrow's</span> Solutions</h1>
+            <p class="hero-subtitle">Spidmax Technologies delivers cutting-edge software development, strategic consulting, and AI solutions that transform businesses.</p>
+            <div class="hero-cta">
+                <a href="#services" class="btn btn-primary">Our Services</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+    </section>
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">What We Do</span>
+                <h2>Our Services</h2>
+                <p class="section-desc">Comprehensive technology solutions tailored to your business needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">&#128187;</div>
+                    <h3>Software Development</h3>
+                    <p>Custom software solutions, web and mobile applications, enterprise systems built with cutting-edge technologies.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">React</span>
+                        <span class="service-tag">Node.js</span>
+                        <span class="service-tag">Python</span>
+                        <span class="service-tag">Cloud</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#128161;</div>
+                    <h3>Technology Consulting</h3>
+                    <p>Technical strategy, architecture design, digital transformation, and expert guidance for your tech initiatives.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">Architecture</span>
+                        <span class="service-tag">Strategy</span>
+                        <span class="service-tag">Migration</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#129302;</div>
+                    <h3>AI Solutions</h3>
+                    <p>Machine learning, intelligent automation, AI integration and predictive analytics for modern businesses.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">LLM</span>
+                        <span class="service-tag">ML</span>
+                        <span class="service-tag">Automation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Who We Are</span>
+                <h2>About Spidmax</h2>
+                <p class="section-desc">Your trusted technology partner for innovation and growth</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>We are a <strong>forward-thinking technology company</strong> specializing in software development, strategic consulting, and cutting-edge AI solutions. We help businesses transform their ideas into powerful digital realities.</p>
+                    <ul class="why-list">
+                        <li><div class="why-icon">&#10003;</div>Expert Development Team</li>
+                        <li><div class="why-icon">&#10003;</div>Proven Delivery Track Record</li>
+                        <li><div class="why-icon">&#10003;</div>Innovation-First Approach</li>
+                        <li><div class="why-icon">&#10003;</div>24/7 Support Available</li>
+                    </ul>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Projects Delivered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Client Satisfaction</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Let's Work Together</h3>
+                    <p>Ready to transform your business? Get in touch with us today.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <span>hello@spidmax.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Remote-First Company</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will be in touch soon.'); this.reset();">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Company</label>
+                        <input type="text" placeholder="Your company (optional)">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea required placeholder="Tell us about your project"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2026 Spidmax Technologies. All rights reserved.</p>
+    </footer>
+</body>
+</html>
